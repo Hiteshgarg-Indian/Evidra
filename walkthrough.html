@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Evidra · Reference checks</title>
+    <link rel="stylesheet" href="static/home.css" />
+    <link rel="icon" href="static/mark.svg" />
+    <script defer src="static/verify-core.js"></script>
+    <script defer src="static/scenarios.js"></script>
+    <script defer src="static/walkthrough.js"></script>
+    <style>
+      main {
+        max-width: 780px;
+      }
+      article {
+        margin: 16px 0;
+      }
+      nav a:last-child {
+        margin-left: auto;
+      }
+      #steps {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      #steps button {
+        flex: auto;
+        padding: 8px;
+      }
+      #steps [aria-pressed="true"] {
+        background: #095849;
+        color: white;
+      }
+      #result {
+        border-left: 4px solid #148563;
+        padding: 13px;
+        background: #edf8f3;
+        border-radius: 8px;
+        margin: 14px 0;
+      }
+      #result.warn {
+        background: #fff5df;
+        border-color: #e9a13a;
+      }
+      p {
+        margin: 8px 0;
+      }
+      th,
+      td {
+        text-align: left;
+        font-size: 14px;
+        padding: 10px 3px;
+      }
+      #source {
+        overflow: auto;
+      }
+      #source table {
+        min-width: 450px;
+      }
+      #source td {
+        font-size: 13px;
+      }
+      #source th {
+        color: #57716b;
+        font-size: 12px;
+      }
+      #result p {
+        margin-bottom: 0;
+      }
+      #caseTitle {
+        margin-top: 8px;
+      }
+      .brand img {
+        width: 30px;
+      }
+      @media (max-width: 530px) {
+        #inputs td,
+        #inputs th {
+          font-size: 12px;
+        }
+        #steps button {
+          font-size: 12px;
+        }
+        article {
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a class="brand" href="./"><img src="static/mark.svg" alt="" />Evidra</a
+        ><a href="./">Payment review →</a>
+      </nav>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <small>INTERACTIVE DEMO · FICTIONAL DATA</small>
+          <h1>Payment reference checks</h1>
+        </div>
+      </div>
+      <div id="steps" aria-label="Choose a test case"></div>
+      <article>
+        <small id="position"></small>
+        <h2 id="caseTitle"></h2>
+        <div id="inputs"></div>
+        <div id="result" role="status"></div>
+        <details id="proof">
+          <summary>Inspect all six source rows</summary>
+          <div id="source"></div>
+        </details>
+        <div class="actions">
+          <button id="prev">← Previous</button
+          ><button id="next" class="primary">Next case →</button>
+        </div>
+      </article>
+      <p>
+        Each case runs the same verification code as CSV import. No real funds
+        or bank accounts are involved.
+      </p>
+    </main>
+  </body>
+</html>

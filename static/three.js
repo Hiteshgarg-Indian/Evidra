@@ -98,7 +98,7 @@ function compareThree(files) {
       );
       const ref = row.reference.toUpperCase();
       requireThat(
-        ref.length <= 100 && !/^(?:0*|-|NA|N\/A|NONE|NULL)$/.test(ref),
+        ref.length <= 100 && !/^(?:0*|[-–—]+|N[./]?A\.?|NONE|NULL)$/.test(ref),
         "Use a shared transaction reference at " + loc,
       );
       const dr = paise(row.debit, loc),

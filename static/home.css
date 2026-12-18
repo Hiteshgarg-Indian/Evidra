@@ -749,3 +749,8 @@ select {
     margin: 0;
   }
 }
+
+.tour {
+  margin-bottom: 14px;
+  font-size: 14px;
+}

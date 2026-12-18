@@ -63,6 +63,7 @@ function load(files, kind, sample) {
       const ok = m.issue === "Three records agree";
       return {
         ref: m.id,
+        invoiceLinks: m.invoiceLinks,
         status: ok ? "matched" : "review",
         title: m.issue,
         issues: ok ? [] : [m.issue],
@@ -104,7 +105,12 @@ function render() {
     .join("");
   visible = records.filter((r) =>
     q
-      ? [r.ref, r.title, ...r.totals.map(money)]
+      ? [
+          r.ref,
+          r.title,
+          ...(r.invoiceLinks || []).map((x) => x.invoice),
+          ...r.totals.map(money),
+        ]
           .join(" ")
           .toLowerCase()
           .replaceAll(",", "")
@@ -124,7 +130,7 @@ function render() {
   $("method").textContent =
     (mode === "three"
       ? "Amounts are totals per reference. Bank debits and credits in the books both represent outflows."
-      : "Records are grouped by UTR. The check reports the first conflict in count, status, amount or date. Repeated rows are shown separately.") +
+      : "Records are grouped by UTR. The first conflict per reference is shown alongside any shared invoice warning. Repeated rows are shown separately.") +
     " Review marks last until reload or import. Export includes the original rows.";
   if (!current) {
     $("detail").textContent =
@@ -157,7 +163,21 @@ function render() {
   const amounts = r.totals.filter((x) => x !== null);
   const gap =
     amounts.length > 1 ? Math.max(...amounts) - Math.min(...amounts) : 0;
-  const overview = `<div class="amounts">${cards}</div><div class="explain"><h3>${esc(r.issues.join(" · ") || r.title)}</h3>${gap ? `<p>Largest difference <strong>${money(gap)}</strong></p>` : ""}<p>${hint}</p></div><button class="jump" data-tab="1">Inspect source rows →</button>`;
+  const linked = (r.invoiceLinks || [])
+    .map(
+      (link) =>
+        `<div class="explain"><h3>${esc(link.invoice)} · ${link.count} references</h3><p>Check for a split payment, retry, reversal or reuse of an invoice number. This does not prove duplicate settlement.</p>${link.references
+          .filter((id) => id !== r.ref)
+          .map(
+            (id) =>
+              `<button data-related="${esc(id)}">Inspect ${esc(id)} →</button>`,
+          )
+          .join(
+            " ",
+          )}${link.count > 10 ? "<p>Showing the first 10 references. Search by invoice for the full group.</p>" : ""}</div>`,
+    )
+    .join("");
+  const overview = `<div class="amounts">${cards}</div><div class="explain"><h3>${esc(r.issues.join(" · ") || r.title)}</h3>${gap ? `<p>Largest difference <strong>${money(gap)}</strong></p>` : ""}<p>${hint}</p></div>${linked}<button class="jump" data-tab="1">Inspect source rows →</button>`;
   $("detail").innerHTML =
     `<div class="line"><span class="tag ${r.status === "matched" ? "ok" : ""}">${filters[r.status]}</span><small>${done ? "✓ Reviewed" : "Unreviewed"} · INR</small></div>
  <h2 class="hero">${esc(r.ref)}</h2><div class="views"><button data-tab="0" aria-pressed="${!tab}">Overview</button><button data-tab="1" aria-pressed="${!!tab}">Source records</button></div>
@@ -182,6 +202,17 @@ $("list").onclick = (e) => {
 $("detail").onclick = (e) => {
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.dataset.related) {
+    $("find").value = "";
+    filter = "all";
+    current = records.find((row) => row.ref === b.dataset.related);
+    tab = 1;
+    render();
+    $("list")
+      .querySelector(".selected")
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+    return;
+  }
   if (b.id === "review") {
     if (reviewed.has(current.ref)) reviewed.delete(current.ref);
     else reviewed.add(current.ref);

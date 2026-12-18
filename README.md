@@ -23,6 +23,15 @@ python3 -m http.server 8080 --bind 127.0.0.1
 
 Open [localhost:8080](http://127.0.0.1:8080) in a modern browser. On Windows, use `py -m http.server 8080 --bind 127.0.0.1`. The sample CSVs load over HTTP, so opening the HTML file directly will skip the demo. Stop the server with Ctrl+C.
 
+## Explore six reference checks
+
+Click **Explore six payment reference checks** on the dashboard or open the [local walkthrough](http://127.0.0.1:8080/walkthrough.html). Inspect the six fictional source rows in each scenario.
+
+- The importer rejects missing or placeholder UTRs such as NULL and NONE, including mixed case and surrounding whitespace.
+- Within one company, account and month, the invoice check compares distinct UTRs for each supplied invoice ID across the three CSVs. It ignores blank and placeholder invoice IDs. Matching uses uppercase text with outer spaces removed. The ledger-only import has no invoice comparison.
+- Shared invoice numbers require review even when amounts differ. Split payments, retries, reversals and different suppliers reusing a number can all explain a match. Without a valid invoice ID, this check cannot link the transfers.
+- The dashboard shows up to ten reference IDs per linked invoice. Search by invoice to see the entire group. Existing settlement warnings remain visible.
+
 ## Try a two-minute review
 
 1. Start with **NEFT801**. Select the Tally amount to inspect its original row alongside the bank and cash book entries.
@@ -60,10 +69,10 @@ Use Node.js 20 or later from the repository root. No package installation is nee
 
 ```sh
 node test_three.cjs
-node --test test_evidence.cjs
+node --test test_evidence.cjs test_references.cjs
 ```
 
-The first command runs 18 ledger assertions. The second runs six evidence and voucher tests. These small examples test specific behaviors. They do not measure accuracy on unfamiliar businesses or reproduce the larger private benchmark.
+The first command runs 18 ledger assertions. The second runs six evidence and voucher tests plus 19 reference tests. These small examples test specific behaviors. They do not measure accuracy on unfamiliar businesses or reproduce the larger private benchmark.
 
 ## Scope and privacy
 

@@ -74,16 +74,32 @@ function verifyExternal(rows, bank, invoices, history) {
   const groups = new Map(),
     findings = [];
   const companies = new Set();
+  const placeholder = /^(?:0+|[-–—]+|N[./]?A\.?|NULL|NONE)$/;
+  const byInvoice = new Map();
+  const invoiceIds = new Map();
   for (const [kind, list] of Object.entries({ bank, invoices, history })) {
     for (const x of list) {
       const org = norm(x.company),
         acct = norm(x.account),
         id = norm(x.utr);
+      if (!id || placeholder.test(id)) {
+        throw Error(
+          kind +
+            " line " +
+            x.line +
+            " · Invalid UTR. Replace the missing or placeholder reference with a real transaction ID.",
+        );
+      }
+      const invoice = norm(x.invoice);
+      if (invoice && !placeholder.test(invoice)) {
+        if (!byInvoice.has(invoice)) byInvoice.set(invoice, new Set());
+        byInvoice.get(invoice).add(id);
+        if (!invoiceIds.has(id)) invoiceIds.set(id, new Set());
+        invoiceIds.get(id).add(invoice);
+      }
       if (
         !org ||
         !acct ||
-        !id ||
-        /^(0+|-|N\/A|NA)$/.test(id) ||
         !Number.isSafeInteger(x.value) ||
         !x.value ||
         !/^\d{4}-\d{2}-\d{2}$/.test(x.date) ||
@@ -109,6 +125,16 @@ function verifyExternal(rows, bank, invoices, history) {
     throw Error(
       "Use records for one company and account with a nonempty statement.",
     );
+  // Keep links bounded even when thousands of rows reuse one invoice number.
+  const alerts = new Map();
+  for (const [invoice, ids] of byInvoice) {
+    if (ids.size > 1)
+      alerts.set(invoice, {
+        invoice,
+        count: ids.size,
+        references: Array.from(ids).sort().slice(0, 10),
+      });
+  }
   for (const [id, g] of groups) {
     const links = [...g.invoices, ...g.history],
       all = [...g.bank, ...links];
@@ -145,7 +171,24 @@ function verifyExternal(rows, bank, invoices, history) {
                     : exists.has(ref)
                       ? "Voucher ID present"
                       : "Referenced ID absent";
-    findings.push({ id, ref, issue, proof: g });
+    const invoiceLinks = Array.from(invoiceIds.get(id) || [], (key) =>
+      alerts.get(key),
+    ).filter(Boolean);
+    const warning = "Multiple references for one invoice";
+    // Retain settlement and missing-record findings, even for a shared invoice.
+    const combined = !invoiceLinks.length
+      ? issue
+      : issue === "Three records agree"
+        ? warning
+        : issue + " · " + warning;
+    findings.push({
+      id,
+      ref,
+      issue: combined,
+      primaryIssue: issue,
+      invoiceLinks,
+      proof: g,
+    });
   }
   return findings;
 }
