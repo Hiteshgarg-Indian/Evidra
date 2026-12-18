@@ -751,6 +751,23 @@ select {
 }
 
 .tour {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
   margin-bottom: 14px;
   font-size: 14px;
+}
+.readme {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border: 1px solid #b6d6ca;
+  border-radius: 10px;
+  background: white;
+}
+.readme:hover {
+  border-color: #29967b;
+  background: #eff9f5;
 }
