@@ -1,0 +1,7 @@
+Company,Account,Period,Source,Date,Reference,Debit,Credit,Voucher
+Sample Works India (fictional),DEMO01,2025-03,Tally,03/03/2025,NEFT801,,15800,PAY/850
+Sample Works India (fictional),DEMO01,2025-03,Tally,04/03/2025,UTR702,12500,,REC/412
+Sample Works India (fictional),DEMO01,2025-03,Tally,07/03/2025,CHQ440,,3000,PAY/853
+Sample Works India (fictional),DEMO01,2025-03,Tally,07/03/2025,CHQ440,,3000,PAY/854
+Sample Works India (fictional),DEMO01,2025-03,Tally,13/03/2025,UPI552,910,,REC/415
+Sample Works India (fictional),DEMO01,2025-03,Tally,31/03/2025,CHQ499,,8700,PAY/877

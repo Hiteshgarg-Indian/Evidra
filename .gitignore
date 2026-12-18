@@ -1,0 +1,13 @@
+.DS_Store
+.env*
+.data/
+.runtime/
+node_modules/
+private/
+*.pdf
+*.xlsx
+*.xml
+*.csv
+!static/three/*.csv
+!static/verify/*.csv
+Evidra-payments.json

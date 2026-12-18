@@ -1,0 +1,4 @@
+Company,Account,Date,UTR,Amount,Status
+Fictional Test Co,TEST01,2025-01-02,EXAMPLE1,-4500.25,Posted
+Fictional Test Co,TEST01,2025-01-03,EXAMPLE2,700,Settled
+Fictional Test Co,TEST01,2025-01-04,EXAMPLE3,-800,Reversed

@@ -1,0 +1,7 @@
+Company,Account,Period,Source,Date,Reference,Debit,Credit,Description
+Sample Works India (fictional),DEMO01,2025-03,Cashbook,03/03/2025,NEFT801,,18500,Vendor
+Sample Works India (fictional),DEMO01,2025-03,Cashbook,04/03/2025,UTR702,12500,,Invoice 52
+Sample Works India (fictional),DEMO01,2025-03,Cashbook,07/03/2025,CHQ440,,3000,Cheque
+Sample Works India (fictional),DEMO01,2025-03,Cashbook,12/03/2025,UPI552,910,,Receipt
+Sample Works India (fictional),DEMO01,2025-03,Cashbook,13/03/2025,IMPS606,,1200,Delivery
+Sample Works India (fictional),DEMO01,2025-03,Cashbook,31/03/2025,CHQ499,,8700,Cheque issued

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Evidra · Payment review</title>
+    <link rel="icon" href="static/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="static/home.css" />
+    <script defer src="static/three.js"></script>
+    <script defer src="static/verify-core.js"></script>
+    <script defer src="static/home.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href="./" aria-label="Evidra home" class="brand"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 32 32"
+            aria-hidden="true"
+          >
+            <rect width="32" height="32" rx="9" fill="#106956" />
+            <path
+              d="M22 8H9V24H21M9 16H15"
+              fill="none"
+              stroke="white"
+              stroke-width="2.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M17.5 16.5L20 19L26 12.5"
+              fill="none"
+              stroke="#a7f4d4"
+              stroke-width="2.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          >Evidra</a
+        ><span class="local">● &nbsp;On this device</span
+        ><button id="tools">Try demo</button
+        ><button class="primary" id="add">＋ Import CSV</button>
+      </nav>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <h1>Payment review</h1>
+          <p id="org"></p>
+        </div>
+        <div class="meter">
+          <small id="progressText"></small
+          ><progress id="progress" value="0" max="1"></progress>
+        </div>
+        <button id="export">↓ Export</button>
+      </div>
+      <div class="counts" id="counts"></div>
+      <div class="workspace">
+        <section class="queue">
+          <div class="line">
+            <h2>Payments</h2>
+            <small id="count"></small>
+          </div>
+          <div class="search">
+            <input
+              type="search"
+              id="find"
+              aria-label="Search payments"
+              placeholder="Search all payments"
+            /><button id="clear" hidden aria-label="Clear search">×</button>
+          </div>
+          <div id="list"></div>
+          <small class="hint"
+            >← → &nbsp; Navigate &nbsp; · &nbsp; / &nbsp; Search</small
+          >
+        </section>
+        <article id="detail" aria-live="polite"></article>
+      </div>
+      <details id="scope">
+        <summary>How these checks work</summary>
+        <p>
+          <strong
+            >A review flag is a starting point. Check the original records
+            before taking action.</strong
+          >
+        </p>
+        <div id="method"></div>
+      </details>
+    </main>
+    <dialog id="importer">
+      <div class="line">
+        <h2>Compare records</h2>
+        <button id="close">Close</button>
+      </div>
+      <p>
+        Use three CSVs from the same account and month. Files stay in this
+        browser. Loading a new set clears your current review marks.
+      </p>
+      <form id="form">
+        <label
+          >Comparison
+          <select id="mode">
+            <option value="three">Bank, cash book and Tally</option>
+            <option value="verify">Bank, invoices and payment history</option>
+          </select></label
+        >
+        <div id="files"></div>
+        <p id="error" role="alert"></p>
+        <button class="primary wide">Compare files</button>
+      </form>
+      <button id="sample" class="wide">Load fictional sample</button>
+    </dialog>
+  </body>
+</html>

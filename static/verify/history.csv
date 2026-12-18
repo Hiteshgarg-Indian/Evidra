@@ -1,0 +1,3 @@
+Company,Account,Date,UTR,Amount,Status,Voucher
+Fictional Test Co,TEST01,2025-01-02,EXAMPLE1,-4500.25,Completed,PAY/7
+Fictional Test Co,TEST01,2025-01-03,EXAMPLE2,700,Settled,REC/3

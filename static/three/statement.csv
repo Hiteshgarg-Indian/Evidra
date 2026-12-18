@@ -1,0 +1,7 @@
+Company,Account,Period,Source,Date,Reference,Debit,Credit,Description
+Sample Works India (fictional),DEMO01,2025-03,Bank,03/03/2025,NEFT801,"18,500.00",,Supplier payment
+Sample Works India (fictional),DEMO01,2025-03,Bank,04/03/2025,UTR702,,12500,Customer receipt
+Sample Works India (fictional),DEMO01,2025-03,Bank,05/03/2025,FEE303,295,,Service charge
+Sample Works India (fictional),DEMO01,2025-03,Bank,07/03/2025,CHQ440,3000,,Cheque
+Sample Works India (fictional),DEMO01,2025-03,Bank,12/03/2025,UPI552,,910,Receipt
+Sample Works India (fictional),DEMO01,2025-03,Bank,13/03/2025,IMPS606,1200,,Delivery
