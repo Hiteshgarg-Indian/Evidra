@@ -2,6 +2,10 @@
 
 **Trace a payment discrepancy back to the entries behind it.**
 
+**[Try the live demo](https://hiteshgarg-indian.github.io/Evidra/)** · [Explore six payment cases](https://hiteshgarg-indian.github.io/Evidra/walkthrough.html)
+
+Open the demo in your browser with no installation or sign-in. Start with the fictional payment **NEFT801** and select the Tally amount to see the original entries.
+
 ![Stage](https://img.shields.io/badge/status-in%20development-126653)
 ![Runtime](https://img.shields.io/badge/browser-no%20dependencies-244745)
 
@@ -11,7 +15,7 @@ Evidra groups transactions by reference, normalizes money direction and shows th
 
 This repository contains the **browser-based reconciliation demo** of a larger project. It uses deterministic checks and fictional INR records. No AI model, bank connection, sign-in or API key is required.
 
-## Run locally
+## Run locally (optional)
 
 With Git and Python 3 installed, run the following commands.
 
@@ -25,7 +29,7 @@ Open [localhost:8080](http://127.0.0.1:8080) in a modern browser. On Windows, us
 
 ## Explore six reference checks
 
-Click **Explore six payment reference checks** on the dashboard or open the [local walkthrough](http://127.0.0.1:8080/walkthrough.html). Inspect the six fictional source rows in each scenario.
+Click **Explore six payment reference checks** on the dashboard or open the [live walkthrough](https://hiteshgarg-indian.github.io/Evidra/walkthrough.html). Inspect the six fictional source rows in each scenario.
 
 - The importer rejects missing or placeholder UTRs such as NULL and NONE, including mixed case and surrounding whitespace.
 - Within one company, account and month, the invoice check compares distinct UTRs for each supplied invoice ID across the three CSVs. It ignores blank and placeholder invoice IDs. Matching uses uppercase text with outer spaces removed. The ledger-only import has no invoice comparison.
